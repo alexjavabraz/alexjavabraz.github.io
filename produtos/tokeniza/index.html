@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokeniza · Alex Braz</title>
+<meta name="description" content="Tokeniza: plataforma de tokenização com back office, BFF, dashboard e integração DFNS para implantar tokens ERC-20, ERC-721 e ERC-1155.">
+<meta name="theme-color" content="#07090E">
+<meta property="og:title" content="Tokeniza · Alex Braz">
+<meta property="og:description" content="Tokeniza: plataforma de tokenização com back office, BFF, dashboard e integração DFNS para implantar tokens ERC-20, ERC-721 e ERC-1155.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Início"><img src="/assets/favicon.svg" alt="" width="30" height="30"><span>Alex Braz</span><small>Software · Blockchain</small></a>
+    <nav class="tabs" aria-label="Principal">
+      <a href="/">Principal</a>
+      <a href="/produtos/" aria-current="page">Produtos</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumbs"><a href="/produtos/">Produtos</a> / Tokeniza</p>
+  <span class="eyebrow" style="display:block;margin-top:1rem">Tokenização · plataforma</span>
+  <h1>Tokeniza</h1>
+  <p class="lead muted" style="max-width:64ch">Plataforma para criar e operar tokens em blockchain: um back office para a equipe, um BFF que protege e orquestra as operações, um dashboard para o cliente e um serviço que implanta os contratos assinando com carteiras MPC da DFNS.</p>
+
+  <h2>Os componentes</h2>
+  <div class="features">
+    <div class="panel"><h3>Back office</h3><p class="muted" style="margin:0">Painel em Angular 19 para a equipe: gerenciar usuários, adicionar saldos, consultar o histórico de transações e solicitar a implantação de tokens. Login pela AWS Cognito (OIDC com PKCE) e servido por nginx em HTTPS.</p></div>
+    <div class="panel"><h3>BFF</h3><p class="muted" style="margin:0">Backend for Frontend em Node.js e TypeScript, com MongoDB. Autentica cada requisição, limita a taxa de chamadas, exige idempotência antes de gravar e envia os pedidos de implantação para a fila.</p></div>
+    <div class="panel"><h3>Dashboard</h3><p class="muted" style="margin:0">Painel do cliente em Angular: preços de criptoativos em tempo real, resumo da carteira e conexão com carteiras Web3 (MetaMask, WalletConnect e outras).</p></div>
+    <div class="panel"><h3>Integração DFNS</h3><p class="muted" style="margin:0">Serviço que consome a fila de pedidos e implanta contratos ERC-20, ERC-721 e ERC-1155 em redes EVM, assinando com carteiras MPC da DFNS. Publica o resultado (criado ou erro) e é idempotente.</p></div>
+  </div>
+
+  <h2>Como a implantação de um token acontece</h2>
+  <div class="panel">
+    <ol class="steps" style="margin:0">
+      <li>Quem opera pede, no back office, a criação de um token (tipo, nome, símbolo e parâmetros).</li>
+      <li>O BFF valida o pedido, confere a permissão e coloca um pedido na fila do RabbitMQ.</li>
+      <li>O serviço de integração consome o pedido, confere de novo os dados e assina a implantação com a carteira MPC da DFNS.</li>
+      <li>O contrato é implantado na rede e o resultado volta pela fila para o BFF, que o mostra no back office.</li>
+    </ol>
+  </div>
+
+  <h2>Documentação</h2>
+  <div class="grid">
+    <a class="card" href="/produtos/"><h3>Outros produtos</h3><p>Fiducia, Courthub e mais.</p><span class="more">Ver produtos →</span></a>
+  </div>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Alex Braz · Cotia, SP · Brasil</span>
+    <span class="links"><a href="https://github.com/alexjavabraz" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexjavabraz/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
