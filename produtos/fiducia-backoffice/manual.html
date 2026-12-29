@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual do usuário · Fiducia Backoffice</title>
+<meta name="description" content="Manual do usuário do Fiducia Backoffice, passo a passo e com imagens.">
+<meta name="theme-color" content="#07090E">
+<meta property="og:title" content="Manual do usuário · Fiducia Backoffice">
+<meta property="og:description" content="Manual do usuário do Fiducia Backoffice, passo a passo e com imagens.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Início"><img src="/assets/favicon.svg" alt="" width="30" height="30"><span>Alex Braz</span><small>Software · Blockchain</small></a>
+    <nav class="tabs" aria-label="Principal">
+      <a href="/">Principal</a>
+      <a href="/produtos/" aria-current="page">Produtos</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumbs"><a href="/produtos/">Produtos</a> / <a href="/produtos/fiducia-backoffice/">Fiducia Backoffice</a> / Manual do usuário</p>
+  <nav class="subnav" aria-label="Fiducia Backoffice">
+    <a href="/produtos/fiducia-backoffice/">Visão geral</a>
+    <a href="/produtos/fiducia-backoffice/manual.html" aria-current="page">Manual do usuário</a>
+  </nav>
+  <div class="manual">
+    <aside class="toc" aria-label="Neste manual">
+      <h2>Neste manual</h2>
+      <ol>
+        <li><a href="#introducao">1. Introdução</a></li>
+        <li class="sub"><a href="#introducao-instalar">Instalar a carteira</a></li>
+        <li><a href="#acesso">2. Acesso e segurança</a></li>
+        <li class="sub"><a href="#acesso-entrar">Entrar, etapa 1</a></li>
+        <li class="sub"><a href="#acesso-codigo">Segundo fator, etapa 2</a></li>
+        <li class="sub"><a href="#acesso-sair">Sair</a></li>
+        <li><a href="#ativos">3. Ativos</a></li>
+        <li class="sub"><a href="#ativos-cadastrar">Cadastrar um ativo</a></li>
+        <li class="sub"><a href="#ativos-campos">Os campos do formulário</a></li>
+        <li class="sub"><a href="#ativos-editar">Editar um ativo</a></li>
+        <li><a href="#precificacao">4. Precificação</a></li>
+        <li class="sub"><a href="#precificacao-confirmar">Mudança de mais de 10 vezes</a></li>
+        <li><a href="#usuarios">5. Usuários</a></li>
+        <li><a href="#contas">6. Contas</a></li>
+        <li><a href="#carteira">7. Carteira</a></li>
+        <li class="sub"><a href="#carteira-tipos">Dois tipos de conta</a></li>
+        <li class="sub"><a href="#carteira-conectar">Conectar a carteira</a></li>
+        <li class="sub"><a href="#carteira-enviar">Enviar BRLN</a></li>
+        <li class="sub"><a href="#carteira-ccb">Emitir uma CCB</a></li>
+        <li class="sub"><a href="#carteira-implantar">Implantar a suíte de contratos</a></li>
+        <li class="sub"><a href="#carteira-historico">Histórico de implantações</a></li>
+        <li class="sub"><a href="#carteira-aprovar">Aprovar na carteira</a></li>
+        <li><a href="#rodape">8. Rodapé e documentação</a></li>
+        <li><a href="#problemas">9. Problemas comuns</a></li>
+        <li><a href="#glossario">10. Glossário</a></li>
+      </ol>
+    </aside>
+    <article class="doc">
+<h1>Manual do usuário</h1>
+<p><b>Fiducia Backoffice</b> · versão <code>295704f</code> (as imagens foram feitas na versão <code>a83186b</code>, que aparece no rodapé de algumas delas; a diferença é só a confirmação de preço do capítulo 4) · ambiente de <b>desenvolvimento</b> · atualizado em 29/12/2026.</p>
+<div class="note note--warn">
+  <b>Ambiente de desenvolvimento</b>
+  Este manual descreve a versão de desenvolvimento. O primeiro passo do login usa um segredo de desenvolvimento no lugar do login real da empresa, a rede é uma rede de testes e todos os dados mostrados (contas, valores, e-mails) são fictícios. Ao final de cada capítulo relevante há um aviso do que ainda não existe.
+</div>
+
+<h2 id="introducao">1. Introdução</h2>
+<p>O Fiducia Backoffice (no topo das telas aparece como <b>Cripto Manager - Backoffice</b>) é o painel dos <b>administradores</b> de uma instituição. Com ele você:</p>
+<ul>
+  <li>cadastra os <b>ativos</b> (contratos na rede da instituição) que a carteira mostra aos clientes;</li>
+  <li>define o <b>preço</b> de cada unidade desses ativos;</li>
+  <li>consulta os <b>usuários</b> da instituição e os endereços deles na rede;</li>
+  <li>dá <b>nome às contas</b>, para que o explorer mostre nomes e não endereços em hexadecimal;</li>
+  <li>usa a <b>carteira</b> para enviar BRLN, emitir CCBs e implantar a suíte de contratos.</li>
+</ul>
+<h3 id="introducao-requisitos">O que você precisa</h3>
+<ul>
+  <li>Uma <b>conta de administrador</b> da instituição. Contas que não são administradoras não entram (veja <a href="#problemas">Problemas comuns</a>).</li>
+  <li>Um aplicativo <b>autenticador</b> no celular (para o código de 6 dígitos).</li>
+  <li>Para a tela <b>Carteira</b>: o navegador <b>Google Chrome</b> com a <b>extensão da carteira Fiducia</b> instalada e liberada para o endereço deste backoffice. As demais telas funcionam sem a extensão.</li>
+</ul>
+<h3 id="introducao-instalar">Instalar a carteira Fiducia (ambiente de desenvolvimento)</h3>
+<p>Neste ambiente a carteira é uma extensão do Chrome entregue como uma pasta (a equipe técnica fornece a pasta <code>apps/extension/dist/extension/browser</code>, gerada por <code>npm run build:ext</code>). Ela já sai configurada com o endereço do servidor e com os endereços do backoffice e do explorer que podem conectar a ela.</p>
+<ol class="steps">
+  <li>No Chrome, abra <code>chrome://extensions</code>.</li>
+  <li>Ligue o <b>Modo do desenvolvedor</b> (canto superior direito).</li>
+  <li>Clique em <b>Carregar sem compactação</b> e escolha a pasta da extensão.</li>
+  <li>Fixe o ícone da Fiducia na barra do Chrome e clique nele: a carteira abre no painel lateral.</li>
+  <li>Entre na carteira com o mesmo e-mail e o mesmo segredo de desenvolvimento do backoffice, e informe o código do autenticador.</li>
+</ol>
+<div class="note"><b>Se a tela Carteira disser que a extensão não foi encontrada</b>O endereço do backoffice que você está usando não foi liberado quando a extensão foi gerada. Peça à equipe técnica uma extensão gerada para este endereço e recarregue a extensão em <code>chrome://extensions</code>.</div>
+<h3 id="introducao-menu">Como o painel é organizado</h3>
+<p>Depois de entrar, uma barra com cinco seções fica sempre no topo: <b>Ativos</b>, <b>Precificação</b>, <b>Usuários</b>, <b>Contas</b> e <b>Carteira</b>. À direita do título aparecem o seu e-mail e o botão <b>Sair</b>. O rodapé mostra a versão e os links de documentação.</p>
+
+<h2 id="acesso">2. Acesso e segurança</h2>
+<p>O acesso tem duas etapas, indicadas na tela como <b>Etapa 1 de 2</b> e <b>Etapa 2 de 2</b>.</p>
+
+<h3 id="acesso-entrar">Entrar, etapa 1: e-mail e segredo</h3>
+<figure class="shot">
+  <img src="/assets/img/backoffice/01-login.png" alt="Tela de entrada, etapa 1 de 2, com os campos E-mail corporativo e Segredo de desenvolvimento do BFF (mascarado) e o botão Continuar" loading="lazy" width="1280" height="800">
+  <figcaption>Etapa 1 de 2. O segredo aparece mascarado.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Abra o endereço do backoffice no Chrome.</li>
+  <li>Em <b>E-mail corporativo</b>, digite o e-mail da sua conta de administrador.</li>
+  <li>Em <b>Segredo de desenvolvimento do BFF</b>, digite o segredo que a equipe técnica lhe passou. Ele tem no mínimo 8 caracteres. Não o compartilhe nem o anote em locais abertos.</li>
+  <li>Clique em <b>Continuar</b>.</li>
+</ol>
+<p>A tela avisa: <i>Login com Google simulado: apenas em desenvolvimento.</i> Em produção este passo será substituído pelo login da empresa.</p>
+<p>Mensagens possíveis nesta etapa:</p>
+<ul>
+  <li><b>Informe um e-mail corporativo válido.</b> O e-mail está vazio ou mal escrito.</li>
+  <li><b>Informe o segredo de desenvolvimento do BFF.</b> O campo do segredo está vazio ou tem menos de 8 caracteres.</li>
+</ul>
+
+<h3 id="acesso-codigo">Segundo fator, etapa 2: código do autenticador</h3>
+<p>Na etapa 2 há dois casos, conforme o navegador já conheça ou não o seu autenticador.</p>
+<h4>Primeira vez neste navegador (cadastro do autenticador)</h4>
+<figure class="shot">
+  <img src="/assets/img/backoffice/02-segundo-fator.png" alt="Tela da etapa 2 de 2 com um QR code borrado, o campo Código de 6 dígitos e os botões Confirmar e entrar e Voltar" loading="lazy" width="1280" height="800">
+  <figcaption>Etapa 2 de 2, primeira vez. O QR code está borrado de propósito nesta imagem: o QR real dá acesso à sua conta e nunca deve ser compartilhado.</figcaption>
+</figure>
+<ol class="steps">
+  <li>No aplicativo autenticador do celular, escolha adicionar uma conta e <b>escaneie o QR code</b> da tela.</li>
+  <li>Se não conseguir escanear, abra <b>Não consigo escanear</b> e digite no autenticador a chave de texto que aparece.</li>
+  <li>Digite no campo <b>Código de 6 dígitos</b> o código que o aplicativo mostra.</li>
+  <li>Clique em <b>Confirmar e entrar</b>. O botão só habilita com os 6 dígitos preenchidos.</li>
+</ol>
+<h4>Nas próximas vezes</h4>
+<p>A tela pede apenas <b>Digite o código de 6 dígitos do seu aplicativo autenticador.</b> Digite o código atual no campo <b>Código</b> e clique em <b>Verificar</b>. Os códigos mudam a cada poucos segundos: use o que está na tela do celular naquele momento.</p>
+<div class="note">
+  <b>Dica</b>
+  Nesta versão de desenvolvimento o cadastro do autenticador fica guardado <b>no navegador</b> em que você o fez. Se entrar por outro navegador, outro computador, ou limpar os dados do site, a tela pedirá o cadastro de novo (com um QR novo). Isso é uma limitação do ambiente de testes; na versão real o cadastro ficará no provedor de identidade.
+</div>
+<h4>Se errar o código</h4>
+<ul>
+  <li><b>Código inválido ou expirado.</b> Espere o próximo código do aplicativo e tente de novo. Confira também se o relógio do celular está no horário automático.</li>
+  <li>Após <b>5 erros seguidos</b>, as tentativas ficam bloqueadas por 30 segundos: <b>Muitas tentativas. Aguarde N s.</b> Espere o tempo indicado.</li>
+  <li><b>Esta conta não é administradora de nenhuma instituição.</b> Seus dois fatores estavam certos, mas a conta não tem o papel de administrador. Peça a quem administra a instituição para ajustar.</li>
+  <li>O botão <b>Voltar</b> retorna à etapa 1 e descarta o que foi digitado.</li>
+</ul>
+<p>Concluída a etapa 2, você cai na tela <b>Ativos</b>.</p>
+
+<h3 id="acesso-sair">Sair</h3>
+<p>Clique em <b>Sair</b>, no canto superior direito. A sessão é encerrada e você volta à tela de entrada. Saia sempre que deixar o computador.</p>
+
+<h2 id="ativos">3. Ativos</h2>
+<p>Um <b>ativo</b> é um contrato da rede da instituição (por exemplo o token de CDB ou de CCB). Cadastrá-lo aqui faz com que a carteira dos clientes passe a mostrá-lo, <b>apenas pela descrição</b>.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/03-ativos.png" alt="Tela Ativos com a lista de dois ativos, CDB e CCB, e o botão Novo ativo" loading="lazy" width="1280" height="800">
+  <figcaption>Lista de ativos (dados de teste).</figcaption>
+</figure>
+<p>As colunas da lista:</p>
+<table class="t">
+  <thead><tr><th>Coluna</th><th>O que mostra</th></tr></thead>
+  <tbody>
+    <tr><td><b>Descrição</b></td><td>O nome curto que a carteira exibe (CCB, CDB, CR...).</td></tr>
+    <tr><td><b>Tipo</b></td><td>O padrão do contrato: ERC-20, ERC-721 ou ERC-1155.</td></tr>
+    <tr><td><b>Contrato</b></td><td>O endereço do contrato, abreviado. <b>copiar</b> copia o endereço completo.</td></tr>
+    <tr><td><b>Id do token</b></td><td>Só para ERC-1155. Nos demais aparece um traço.</td></tr>
+    <tr><td><b>Decimais</b></td><td>Casas decimais do token.</td></tr>
+    <tr><td><b>Aprovações</b></td><td>Quantas aprovações cada envio desse ativo exige.</td></tr>
+    <tr><td><b>Valoração</b></td><td><b>Preço por unidade</b> ou <b>Valor de face</b>.</td></tr>
+    <tr><td><b>Transferível</b></td><td>Sim ou Não.</td></tr>
+    <tr><td><b>Situação</b></td><td><b>Ativo</b> ou <b>Inativo</b> (aparece ou não na carteira).</td></tr>
+  </tbody>
+</table>
+<p>Se não houver nenhum ativo, a tabela mostra <i>Nenhum ativo cadastrado.</i> Se a lista não carregar, aparece a mensagem de erro e o botão <b>Tentar novamente</b>.</p>
+
+<h3 id="ativos-cadastrar">Cadastrar um ativo</h3>
+<figure class="shot">
+  <img src="/assets/img/backoffice/04-novo-ativo.png" alt="Formulário Novo ativo preenchido com descrição CDB, tipo ERC-20, endereço do contrato, 2 casas decimais, 1 aprovação, e as caixas Transferível e Ativo na carteira marcadas" loading="lazy" width="1280" height="839">
+  <figcaption>Formulário <b>Novo ativo</b> preenchido (ERC-20).</figcaption>
+</figure>
+<ol class="steps">
+  <li>Na tela <b>Ativos</b>, clique em <b>Novo ativo</b>. O formulário abre acima da lista.</li>
+  <li>Preencha <b>Descrição</b> e escolha o <b>Tipo</b>.</li>
+  <li>Cole o <b>Endereço do contrato na rede da instituição</b>.</li>
+  <li>Ajuste os demais campos conforme a próxima seção.</li>
+  <li>Clique em <b>Cadastrar ativo</b>. Se estiver tudo certo, o formulário fecha e o ativo entra na lista. Para desistir, clique em <b>Cancelar</b>.</li>
+</ol>
+
+<h3 id="ativos-campos">Os campos do formulário</h3>
+<table class="t">
+  <thead><tr><th>Campo</th><th>Regra e significado</th></tr></thead>
+  <tbody>
+    <tr><td><b>Descrição</b></td><td>Até 32 caracteres: letras, números, espaço, ponto, hífen ou barra. Deve ser <b>única</b>, pois a carteira só mostra a descrição.</td></tr>
+    <tr><td><b>Tipo</b></td><td>ERC-20 (token fungível, o mais comum), ERC-721 (cada token é único, como a CCB) ou ERC-1155 (vários tokens num contrato). Ao trocar o tipo, as casas decimais são sugeridas: 18 para ERC-20 e 0 para os outros.</td></tr>
+    <tr><td><b>Endereço do contrato na rede da instituição</b></td><td><code>0x</code> seguido de 40 caracteres hexadecimais. Se o endereço mistura maiúsculas e minúsculas, a combinação precisa estar correta (checksum). O sistema confere se existe mesmo um contrato nesse endereço.</td></tr>
+    <tr><td><b>Id do token</b></td><td>Aparece só no ERC-1155 e é obrigatório: um número inteiro.</td></tr>
+    <tr><td><b>Casas decimais</b></td><td>De 0 a 18. Não aparece no ERC-721 (que não tem casas decimais).</td></tr>
+    <tr><td><b>Aprovações exigidas por envio</b></td><td>De 1 a 5: quantas pessoas precisam aprovar cada envio desse ativo antes de ele sair.</td></tr>
+    <tr><td><b>Valoração</b> (só ERC-721)</td><td><b>Preço por unidade</b>: o valor é quantidade vezes o preço definido em <a href="#precificacao">Precificação</a>. <b>Valor de face (CCB)</b>: o valor é a soma do valor de face que cada título guarda na rede; não há preço por unidade. Neste caso informe também <b>Casas decimais do valor de face</b> (0 a 18).</td></tr>
+    <tr><td><b>Transferível</b></td><td>Marcada: o ativo pode ser transferido. Desmarque quando o contrato proíbe transferências (como o token da CCB).</td></tr>
+    <tr><td><b>Ativo na carteira</b></td><td>Marcada: o ativo aparece na carteira. Desmarcada, ele fica <b>Inativo</b> e some da carteira, sem ser apagado.</td></tr>
+  </tbody>
+</table>
+<p>Mensagens de erro do formulário (aparecem em vermelho acima dos botões):</p>
+<table class="t">
+  <thead><tr><th>Mensagem</th><th>O que fazer</th></tr></thead>
+  <tbody>
+    <tr><td>Informe a descrição (ex.: CCB, CDB, CR).</td><td>Preencha a descrição.</td></tr>
+    <tr><td>Descrição inválida: até 32 letras, números, espaço, ponto, hífen ou barra.</td><td>Remova caracteres especiais ou encurte.</td></tr>
+    <tr><td>Endereço do contrato inválido (0x seguido de 40 caracteres hexadecimais).</td><td>Copie o endereço de novo, completo.</td></tr>
+    <tr><td>Endereço com checksum inválido: confira se foi copiado corretamente.</td><td>Há um erro de digitação no endereço.</td></tr>
+    <tr><td>ERC-1155 exige o id do token (número inteiro).</td><td>Informe o id do token.</td></tr>
+    <tr><td>Casas decimais: de 0 a 18.</td><td>Use um valor entre 0 e 18.</td></tr>
+    <tr><td>Aprovações exigidas: de 1 a 5.</td><td>Use um valor entre 1 e 5.</td></tr>
+    <tr><td>A valoração pelo valor de face só vale para ERC-721 (CCB).</td><td>Troque a valoração para <b>Preço por unidade</b> ou o tipo para ERC-721.</td></tr>
+    <tr><td>Não há contrato neste endereço na rede da instituição.</td><td>O endereço está certo, mas não há contrato nele. Confira se é o endereço do contrato (e não de uma pessoa) e se é desta rede.</td></tr>
+    <tr><td>Este contrato (e id de token) já está cadastrado.</td><td>Esse ativo já está na lista. Use <b>Editar</b>.</td></tr>
+    <tr><td>Já existe um ativo com esta descrição: a carteira mostra só a descrição, então ela precisa ser única.</td><td>Escolha outra descrição.</td></tr>
+    <tr><td>Limite de ativos cadastrados atingido para esta instituição.</td><td>Há um limite de 200 ativos por instituição. Inative ou procure a equipe técnica.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="ativos-editar">Editar um ativo</h3>
+<ol class="steps">
+  <li>Na linha do ativo, clique em <b>Editar</b>. O formulário abre com os dados atuais, com o título <b>Editar ativo</b>.</li>
+  <li>Altere o que precisar.</li>
+  <li>Clique em <b>Salvar alterações</b>.</li>
+</ol>
+<div class="note note--warn">
+  <b>Atenção</b>
+  Depois que um ativo já teve transferências, o contrato, o tipo e as casas decimais <b>não podem mais ser alterados</b>: <i>Já existem transferências deste ativo... Cadastre um novo ativo.</i> E, enquanto houver transferências aguardando aprovação, o número de aprovações não pode ser reduzido: <i>Há transferências aguardando aprovação deste ativo: o número de aprovações não pode ser reduzido agora.</i> Para tirar um ativo da carteira sem perder o registro, desmarque <b>Ativo na carteira</b>.
+</div>
+<p>Não existe botão de excluir ativo.</p>
+
+<h2 id="precificacao">4. Precificação</h2>
+<p>Define quanto vale <b>uma unidade</b> de cada ativo, em reais. O valor das posições na carteira é calculado a partir desse preço.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/05-precificacao.png" alt="Tela Precificação com os ativos CDB (R$ 1,00) e CCB (R$ 250,00), a caixa Novo preço e os botões Salvar, Remover preço e Histórico" loading="lazy" width="1280" height="800">
+  <figcaption>Tela <b>Precificação</b>: preço atual, quem o definiu e a caixa de novo preço.</figcaption>
+</figure>
+<h3 id="precificacao-definir">Definir ou alterar um preço</h3>
+<ol class="steps">
+  <li>Abra <b>Precificação</b>. Cada ativo mostra o <b>Preço atual (por unidade)</b> e quem o definiu (<i>por ...</i>).</li>
+  <li>Na linha do ativo, digite o valor na caixa <b>Novo preço (R$)</b>. Pode usar ponto ou vírgula como separador (<code>250,00</code> ou <code>250.00</code>).</li>
+  <li>Clique em <b>Salvar</b> (ou tecle Enter na caixa). Aparece em verde: <i>Preço salvo: R$ 250,00 por unidade.</i></li>
+</ol>
+<h3>Outras ações</h3>
+<ul>
+  <li><b>Remover preço</b>: o ativo volta a ficar <b>Sem preço</b>. Aparece <i>Preço removido.</i></li>
+  <li><b>Histórico</b>: abre embaixo da linha a lista de alterações (data, quem alterou, de quanto para quanto). <b>Fechar histórico</b> recolhe a lista.</li>
+  <li>Ativos com valoração <b>Valor de face</b> não têm preço: a tela mostra <i>Sem preço: o valor vem do valor de face de cada título, lido da rede.</i></li>
+</ul>
+<h3>Regras e limites</h3>
+<ul>
+  <li>O preço deve ser maior que zero, com até 8 casas decimais: <b>Informe um preço maior que zero, com até 8 casas decimais.</b></li>
+  <li>O limite é de R$ 1 bilhão por unidade: <b>Preço acima do limite permitido (R$ 1 bilhão por unidade).</b></li>
+  <li>Proteção contra erro de digitação: uma mudança de mais de <b>10 vezes</b> (para mais ou para menos) em relação ao preço atual pede a sua <b>confirmação</b> antes de ser salva (veja abaixo).</li>
+</ul>
+<h3 id="precificacao-confirmar">Mudança de mais de 10 vezes</h3>
+<p>Se o novo preço for mais de 10 vezes maior ou menor que o atual, o sistema não salva na hora: ele mostra, embaixo da caixa de preço, um aviso <b>Mudança de mais de 10 vezes</b> com o preço atual e o novo, para você conferir se não foi erro de digitação (um zero a mais, uma vírgula fora do lugar).</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/05b-preco-confirmar.png" alt="Linha do ativo CDB com o preço atual de R$ 1,00, o novo preço 50 digitado e o aviso Mudança de mais de 10 vezes com os botões Confirmar a mudança e Cancelar" loading="lazy" width="1280" height="353">
+  <figcaption>Aviso de confirmação: o preço só muda se você clicar em <b>Confirmar a mudança</b>.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Confira o preço atual e o novo que o aviso mostra.</li>
+  <li>Se estiver certo, clique em <b>Confirmar a mudança</b>. O preço é salvo e a alteração fica no histórico.</li>
+  <li>Se foi engano, clique em <b>Cancelar</b>: o preço volta ao valor anterior e nada é salvo.</li>
+</ol>
+<p>Se não houver ativos, a tela diz <i>Cadastre um ativo para poder precificá-lo.</i></p>
+
+<h2 id="usuarios">5. Usuários</h2>
+<p>Lista as pessoas cadastradas pela instituição, com os papéis e o <b>endereço na rede</b> de cada uma. É uma tela de consulta: não há botões para criar ou alterar usuários.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/06-usuarios.png" alt="Tela Usuários com a lista de e-mails fictícios, seus papéis (Administrador, Aprovador, Membro) e endereços na rede, cada um com o link copiar" loading="lazy" width="1280" height="800">
+  <figcaption>Lista de usuários (e-mails fictícios de teste).</figcaption>
+</figure>
+<ul>
+  <li><b>E-mail</b>: a identificação da pessoa.</li>
+  <li><b>Papéis</b>: <b>Administrador</b> (usa este painel), <b>Aprovador</b> (aprova operações) e <b>Membro</b> (usa a carteira). Uma pessoa pode ter mais de um papel.</li>
+  <li><b>Endereço na rede</b>: a conta da pessoa na rede da instituição. Clique em <b>copiar</b> para copiar o endereço, por exemplo para dar saldo de um ativo novo ou para nomear a conta em <a href="#contas">Contas</a>.</li>
+</ul>
+
+<h2 id="contas">6. Contas</h2>
+<p>Aqui você dá <b>nome</b> a endereços da rede. O explorer passa a mostrar o nome (com link para a página do endereço) no lugar do endereço em hexadecimal.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/07-contas.png" alt="Tela Contas com o formulário Nomear uma conta e a lista de contas nomeadas, cada uma com os botões Renomear e Remover" loading="lazy" width="1280" height="875">
+  <figcaption>Tela <b>Contas</b>: formulário no alto e contas nomeadas embaixo.</figcaption>
+</figure>
+<h3 id="contas-nomear">Nomear uma conta</h3>
+<ol class="steps">
+  <li>Em <b>Endereço</b>, cole o endereço da conta (<code>0x...</code>). Você pode copiá-lo da tela <b>Usuários</b>.</li>
+  <li>Em <b>Nome do dono (até 40 caracteres)</b>, digite o nome. Exemplo: <i>Banco Alfa – custódia</i>.</li>
+  <li>Clique em <b>Salvar nome</b>. Aparece: <i>Nome salvo. O explorer passa a mostrá-lo em até 30 segundos.</i></li>
+</ol>
+<h3 id="contas-alterar">Renomear e remover</h3>
+<ul>
+  <li><b>Renomear</b>: o nome vira um campo editável. Digite o novo nome e clique em <b>Salvar</b> (ou <b>Cancelar</b>).</li>
+  <li><b>Remover</b>: pede confirmação. O botão muda para <b>Confirmar remoção</b>; clique de novo para remover. O explorer volta a mostrar o endereço.</li>
+</ul>
+<p>A coluna <b>Alterado por</b> registra quem fez a última mudança e quando.</p>
+<h3 id="contas-regras">Regras</h3>
+<ul>
+  <li>Cada endereço tem <b>um só nome</b> e cada nome identifica <b>uma só conta</b>: <b>Já existe outra conta com este nome: o nome precisa identificar uma só conta.</b></li>
+  <li>O nome tem de 1 a 40 caracteres: <b>O nome deve ter de 1 a 40 caracteres.</b> Espaços repetidos viram um só.</li>
+  <li>Quebras de linha, tabulações e caracteres invisíveis são recusados: <b>O nome contém caracteres não permitidos.</b></li>
+  <li>O nome não pode parecer um endereço (como <code>0x1234...</code>): <b>O nome não pode parecer um endereço.</b> Isso evita que uma conta se passe por outra no explorer.</li>
+  <li>O endereço precisa ser válido: <b>Endereço inválido (0x seguido de 40 caracteres hexadecimais).</b> Se misturar maiúsculas e minúsculas, o checksum é conferido (<b>Endereço com checksum inválido: confira se foi copiado corretamente.</b>). O endereço zero é recusado.</li>
+  <li>Há um limite de nomes por instituição: <b>Limite de nomes de contas atingido.</b></li>
+</ul>
+
+<h2 id="carteira">7. Carteira</h2>
+<p>A tela <b>Carteira</b> permite fazer três operações com a sua conta: <b>enviar BRLN</b>, <b>emitir CCBs</b> (só administradores) e <b>implantar a suíte de contratos</b>. Cada operação abre um <b>pedido na extensão da carteira Fiducia</b>, onde você confere os dados e aprova.</p>
+<div class="note note--warn">
+  <b>Ambiente de desenvolvimento</b>
+  Aqui o servidor assina com a sua sessão e a rede é de testes. A prova de aprovação pela carteira (a assinatura do dispositivo) só chega com a custódia real, e ainda não existe nesta versão.
+</div>
+
+<h3 id="carteira-tipos">7.1 Dois tipos de conta</h3>
+<p>Depois de conectar, a tela diz qual tipo de conta você está usando:</p>
+<ul>
+  <li><b>Conta gerenciada pela empresa</b>: é a conta da sua instituição para o seu usuário (o endereço de <b>Sua conta nesta instituição</b>). A tela mostra: <i>Conta gerenciada pela empresa: o servidor assina, depois da sua aprovação na carteira.</i></li>
+  <li><b>Conta local da carteira</b>: uma conta criada na extensão, cuja chave fica <b>no seu dispositivo</b>. A tela mostra: <i>Conta local da carteira: a chave está no seu dispositivo e a carteira assina. Quem implanta os contratos com ela passa a ser o dono deles.</i></li>
+</ul>
+<p>Qual dos dois vale é decidido na extensão, pela <b>conta ativa</b>: no painel da carteira, na aba <b>Contas</b>, o botão <b>Voltar à conta gerenciada pela empresa</b> troca para a conta da empresa, e as contas locais aparecem com a marca <b>Conta ativa nos sites</b> quando escolhidas.</p>
+<figure class="shot narrow">
+  <img src="/assets/img/backoffice/20-carteira-contas.png" alt="Painel lateral da extensão, aba Contas, mostrando a conta 0 local com o endereço, o rótulo Conta ativa nos sites e os botões Copiar endereço, Voltar à conta gerenciada pela empresa, Adicionar conta e Bloquear" loading="lazy" width="400" height="780">
+  <figcaption>Aba <b>Contas</b> da extensão. Os sites conectados veem a conta ativa.</figcaption>
+</figure>
+
+<h3 id="carteira-conectar">7.2 Conectar a carteira</h3>
+<figure class="shot">
+  <img src="/assets/img/backoffice/08-carteira-conectar.png" alt="Tela Carteira antes de conectar, com o quadro Conexão, o endereço da conta da instituição e o botão Conectar carteira" loading="lazy" width="1280" height="800">
+  <figcaption>Carteira antes de conectar.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Abra <b>Carteira</b>. O quadro <b>Conexão</b> mostra <b>Sua conta nesta instituição</b>.</li>
+  <li>Clique em <b>Conectar carteira</b>. O botão fica como <b>Aguardando a carteira...</b>.</li>
+  <li>Abra o painel lateral da extensão Fiducia, na aba <b>Sites</b>. Há um aviso no alto: <i>1 site pede para conectar à sua carteira</i>. Confira o endereço do site e clique em <b>Permitir</b> (ou <b>Recusar</b>).
+    <figure class="shot narrow">
+      <img src="/assets/img/backoffice/21-carteira-pedido-conexao.png" alt="Painel da extensão, aba Sites, com um Pedido de conexão de um site, a conta compartilhada e os botões Permitir e Recusar" loading="lazy" width="400" height="780">
+      <figcaption>Pedido de conexão. O site só vê o endereço da conta e a rede; não assina nada sozinho.</figcaption>
+    </figure>
+  </li>
+  <li>De volta ao backoffice, aparece em verde <b>Carteira conectada:</b> com o endereço, e a linha que informa o tipo de conta (veja 7.1). Surgem os formulários das operações.</li>
+</ol>
+<figure class="shot">
+  <img src="/assets/img/backoffice/09-carteira-conectada.png" alt="Tela Carteira conectada, com a conta local conectada em verde, o formulário Implantar contratos, a tabela Implantações anteriores e o início do formulário Enviar BRLN" loading="lazy" width="1280" height="1500">
+  <figcaption>Carteira conectada (conta local). Administradores veem o formulário de implantação e o histórico.</figcaption>
+</figure>
+<p>Para revogar, use <b>Desconectar</b> na lista <b>Sites conectados</b> da extensão.</p>
+<p>Avisos que podem aparecer no lugar da conexão:</p>
+<ul>
+  <li><b>A extensão da carteira Fiducia não foi encontrada neste navegador (ou este endereço não foi liberado na extensão).</b> Este estado não tem imagem neste manual. Instale ou ative a extensão no Chrome, confira se o endereço do backoffice foi liberado nela e recarregue a página.</li>
+  <li><b>O envio pela carteira não está habilitado neste ambiente.</b> A assinatura pela carteira está desligada no servidor; fale com a equipe técnica.</li>
+</ul>
+
+<h3 id="carteira-enviar">7.3 Enviar BRLN</h3>
+<p>BRLN é a moeda da instituição na rede. Com a carteira conectada, o formulário <b>Enviar BRLN</b> fica disponível.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/10-enviar-brln.png" alt="Formulário Enviar BRLN preenchido com um endereço de destino, o valor 10,00 e o botão Enviar pela carteira" loading="lazy" width="1280" height="317">
+  <figcaption>Formulário <b>Enviar BRLN</b> preenchido.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Em <b>Endereço de destino</b>, cole o endereço de quem vai receber.</li>
+  <li>Em <b>Valor em BRLN</b>, digite o valor (<code>10,00</code>; até 18 casas decimais).</li>
+  <li>Clique em <b>Enviar pela carteira</b>. O botão passa a <b>Aguardando aprovação na carteira...</b>.</li>
+  <li>Aprove o pedido no painel da extensão (veja <a href="#carteira-aprovar">7.7</a>).</li>
+  <li>Em <b>Enviadas nesta sessão</b> surge uma linha com a operação, a situação e o hash. A situação passa de <i>Aguardando o bloco...</i> para <i>Confirmada no bloco N</i>. O hash é um link para o explorer.</li>
+</ol>
+<p>A tabela <b>Enviadas nesta sessão</b> aparece no final da tela, como no exemplo do <a href="#carteira-ccb">item 7.4</a>. Outras situações da tabela: <i>Falhou na rede (bloco N)</i> e <i>Sem confirmação ainda: confira no explorer</i> (a tela desistiu de esperar; abra o hash no explorer). A lista vale só para a sessão aberta: ao recarregar a página ela some.</p>
+<p>Erros do formulário: <b>Informe o endereço de destino (0x seguido de 40 caracteres hexadecimais).</b> · <b>Informe um valor maior que zero, com até 18 casas decimais.</b> · <b>O contrato BRLN não está configurado neste ambiente.</b> Os demais erros estão em <a href="#problemas">Problemas comuns</a>.</p>
+
+<h3 id="carteira-ccb">7.4 Emitir uma CCB (somente administradores)</h3>
+<p>A <b>CCB</b> (Cédula de Crédito Bancário) é emitida como um token. O formulário <b>Emitir CCB</b> só aparece para administradores.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/13-emitir-ccb.png" alt="Formulário Emitir CCB preenchido com titular, código IPOC-2026-050, valor de face 2.500,00 e vencimento" loading="lazy" width="1280" height="483">
+  <figcaption>Formulário <b>Emitir CCB</b> preenchido.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Em <b>Titular (endereço)</b>, informe o endereço de quem receberá a CCB.</li>
+  <li>Em <b>Código IPOC</b>, digite o código do título (ex.: <code>IPOC-2026-050</code>): de 1 a 64 caracteres entre letras, números e os símbolos <code>. _ / -</code>. Cada código só pode ser usado uma vez.</li>
+  <li>Em <b>Valor de face (R$)</b>, digite o valor (<code>2.500,00</code>).</li>
+  <li>Em <b>Vencimento</b>, escolha uma data <b>futura</b>. O vencimento vale até o fim do dia escolhido (horário UTC).</li>
+  <li>Clique em <b>Emitir pela carteira</b> e aprove na extensão. O resultado aparece em <b>Enviadas nesta sessão</b>, como em 7.3.</li>
+</ol>
+<figure class="shot">
+  <img src="/assets/img/backoffice/14-transacao-enviada.png" alt="Tabela Enviadas nesta sessão com a operação Emitir CCB IPOC-2026-050, situação Confirmada no bloco 146 e o hash abreviado como link" loading="lazy" width="1280" height="114">
+  <figcaption>A emissão da CCB confirmada na tabela <b>Enviadas nesta sessão</b>: <i>Confirmada no bloco 146</i>, com o hash como link para o explorer.</figcaption>
+</figure>
+<p>Erros do formulário: <b>Informe o endereço do titular (0x seguido de 40 caracteres hexadecimais).</b> · <b>Código IPOC de 1 a 64 caracteres: letras, números e . _ / -</b> · <b>Informe o valor de face maior que zero.</b> · <b>Informe um vencimento no futuro.</b></p>
+
+<h3 id="carteira-implantar">7.5 Implantar a suíte de contratos (somente administradores)</h3>
+<p>Esta operação publica na rede da instituição o conjunto de contratos do produto e os liga entre si. Só aparece para administradores, quando o servidor tem os contratos compilados disponíveis.</p>
+<h4>O que é implantado</h4>
+<ul>
+  <li><b>BRLN</b>: a moeda da instituição.</li>
+  <li><b>CCBCVMToken</b>: o token das CCBs.</li>
+  <li><b>CCBCVMBasket</b>: a <b>cesta</b> que agrupa as CCBs.</li>
+  <li><b>CCBCVMEscrow</b>: o <b>escrow</b>, que retém valores durante uma operação.</li>
+</ul>
+<p>Tudo é feito com <b>a sua conta como dona</b> (<i>owner</i>): só ela poderá, depois, fazer as operações restritas ao dono desses contratos. Quando a implantação termina, <b>estes passam a ser os contratos da instituição</b>: a tela e o explorer passam a seguir os novos contratos.</p>
+<h4>Passo a passo</h4>
+<ol class="steps">
+  <li>Conecte a carteira (7.2). O formulário <b>Implantar contratos</b> aparece.</li>
+  <li>Em <b>Operador BEE4 (endereço)</b>, informe o endereço do <b>operador BEE4</b>: a conta autorizada a vincular o lastro e a iniciar, liquidar e cancelar as operações de compra e venda de cestas de CCBs. Em desenvolvimento, a tela sugere a conta nº 3 da Anvil (a rede de testes local); o endereço aparece no texto abaixo do campo.</li>
+  <li>Deixe marcada, se quiser, a caixa <b>Permitir no BRLN as contas dos membros da instituição</b>. Ela cadastra os membros na lista de contas permitidas do BRLN (<i>allow-list</i>); sem isso, ninguém poderá receber BRLN até que alguém seja permitido.</li>
+  <li>Clique em <b>Implantar pela carteira</b>. O botão passa a <b>Implantando...</b>.</li>
+  <li>No painel da extensão, confira o pedido e clique em <b>Aprovar e implantar</b>. Você aprova <b>uma vez só</b>; o resto é automático.
+    <figure class="shot narrow">
+      <img src="/assets/img/backoffice/22-carteira-pedido-implantacao.png" alt="Painel da extensão com o Pedido de implantação: dono dos contratos, operador BEE4, opção de permitir os membros no BRLN, conta Núclea e os botões Aprovar e implantar e Recusar" loading="lazy" width="400" height="780">
+      <figcaption>Pedido de implantação: confira o dono dos contratos, o operador BEE4 e a opção de permitir os membros.</figcaption>
+    </figure>
+  </li>
+  <li>Acompanhe o andamento no quadro <b>Implantação em andamento</b>. Cada passo mostra <i>aguardando</i>, <i>enviando...</i>, <i>feito</i> ou <i>falhou</i>. O quadro não tem imagem do estado "em andamento" neste manual. Ao final o título muda para <b>Implantação concluída</b>.</li>
+</ol>
+<figure class="shot">
+  <img src="/assets/img/backoffice/12-implantacao-concluida.png" alt="Quadro Implantação concluída com a lista numerada de 9 passos, todos feito, e os endereços dos 4 contratos implantados" loading="lazy" width="1280" height="372">
+  <figcaption>Os 9 passos concluídos. Os endereços dos quatro contratos aparecem ao lado dos passos de implantação.</figcaption>
+</figure>
+<h4>Os 9 passos</h4>
+<table class="t">
+  <thead><tr><th>#</th><th>Passo</th><th>O que acontece</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><b>Implantar BRLN</b></td><td>Publica o contrato da moeda.</td></tr>
+    <tr><td>2</td><td><b>Implantar CCBCVMToken</b></td><td>Publica o token das CCBs.</td></tr>
+    <tr><td>3</td><td><b>Implantar CCBCVMBasket</b></td><td>Publica a cesta.</td></tr>
+    <tr><td>4</td><td><b>Implantar CCBCVMEscrow</b></td><td>Publica o escrow.</td></tr>
+    <tr><td>5</td><td><b>CCBCVMToken.setBasket</b></td><td>Informa ao token das CCBs qual é a cesta.</td></tr>
+    <tr><td>6</td><td><b>CCBCVMBasket.setEscrow</b></td><td>Informa à cesta qual é o escrow.</td></tr>
+    <tr><td>7</td><td><b>CCBCVMBasket.setBee4Operator</b></td><td>Informa à cesta o operador BEE4 digitado no formulário.</td></tr>
+    <tr><td>8</td><td><b>BRLN.setEscrow</b></td><td>Informa ao BRLN qual é o escrow.</td></tr>
+    <tr><td>9</td><td><b>BRLN.setAllowed (N contas)</b></td><td>Coloca as contas dos N membros na lista de contas permitidas do BRLN. <b>Este passo só existe se a caixa de permitir os membros estiver marcada</b>; sem ela a implantação tem 8 passos.</td></tr>
+  </tbody>
+</table>
+<h4>Regras e avisos</h4>
+<ul>
+  <li>Só pode haver <b>uma implantação por vez</b> na instituição: <b>Já há uma implantação em andamento nesta instituição.</b></li>
+  <li>Se a instituição tem mais de 150 membros: <b>A instituição tem mais de 150 membros: implante sem permitir os membros e permita as contas depois.</b> Desmarque a caixa dos membros.</li>
+  <li>Se a implantação falhar, o quadro mostra <b>Implantação falhou</b>, o passo com problema aparece como <i>falhou</i> e a causa aparece em vermelho (por exemplo, <i>a transação falhou na rede</i>). Se o servidor for reiniciado no meio: <b>Interrompida: o servidor foi reiniciado durante a implantação.</b> Corrija a causa e implante de novo.</li>
+  <li>Implantar de novo gera <b>novos contratos</b> e a instituição passa a usar os mais recentes.</li>
+</ul>
+
+<h3 id="carteira-historico">7.6 Histórico de implantações</h3>
+<p>A tabela <b>Implantações anteriores</b> lista as execuções, da mais recente para a mais antiga: <b>Quando</b>, <b>Situação</b> (<i>concluída</i>, <i>em andamento</i> ou <i>falhou</i>), o endereço do <b>BRLN</b> implantado e <b>Quem</b> pediu.</p>
+<figure class="shot">
+  <img src="/assets/img/backoffice/16-historico-implantacoes.png" alt="Tabela Implantações anteriores com datas, situação concluída, endereço do BRLN e e-mail de quem implantou" loading="lazy" width="1280" height="435">
+  <figcaption>Histórico de implantações (dados de teste).</figcaption>
+</figure>
+
+<h3 id="carteira-aprovar">7.7 Aprovar na carteira</h3>
+<p>Toda operação da tela <b>Carteira</b> espera a sua aprovação no <b>painel lateral da extensão</b>. O painel tem cinco abas: <b>Tokens</b>, <b>Enviar</b>, <b>Contas</b>, <b>Sites</b> e <b>Atividade</b>. Os pedidos ficam na aba <b>Sites</b>.</p>
+<p>Cada pedido mostra: o tipo (<b>Pedido de transação</b>, <b>Pedido de implantação</b> ou <b>Pedido de conexão</b>), o endereço do site que pediu, o resumo do que será feito, a conta usada e dois botões: <b>Aprovar e enviar</b> (ou <b>Aprovar e implantar</b>) e <b>Recusar</b>.</p>
+<figure class="shot narrow">
+  <img src="/assets/img/backoffice/23-carteira-pedido-emissao.png" alt="Painel da extensão com o Pedido de transação Emitir CCB IPOC-2026-050, titular, valor de face, vencimento, e os botões Aprovar e enviar e Recusar" loading="lazy" width="400" height="780">
+  <figcaption>Pedido de emissão de CCB: confira titular, valor de face e vencimento antes de aprovar.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Confira o <b>endereço do site</b>: precisa ser o do backoffice.</li>
+  <li>Confira os dados do resumo (titular, valor, vencimento, operador BEE4...) e compare com o que você digitou.</li>
+  <li>Se a conta do pedido é <b>local</b> e a carteira está bloqueada, aparece o campo <b>Senha do dispositivo, para desbloquear e assinar</b>. Digite a senha que você criou na extensão ao criar a conta local (mínimo de 12 caracteres). Ela não é enviada a ninguém e não pode ser recuperada.</li>
+  <li>Clique em <b>Aprovar e enviar</b> / <b>Aprovar e implantar</b>, ou em <b>Recusar</b>. Durante o envio o botão mostra <b>Enviando...</b>; numa implantação o painel mostra <i>Passo N de 9: ...</i>.</li>
+</ol>
+<div class="note note--warn">
+  <b>Atenção</b>
+  Se o pedido não for o que você fez, ou o site não for o do backoffice, clique em <b>Recusar</b>. Se aparecer <i>A carteira não reconhece esta chamada e o servidor a recusará.</i>, não aprove. Nunca digite a senha do dispositivo ou a frase de recuperação em nenhuma página do backoffice: só a extensão pede a senha.
+</div>
+<p>A <b>frase de recuperação</b> (12 palavras) das contas locais só deve ser vista e anotada na extensão, no ato da criação da conta, e guardada em papel. Quem a tiver controla as suas contas. Este manual não mostra essa tela de propósito.</p>
+
+<h2 id="rodape">8. Rodapé e documentação</h2>
+<figure class="shot">
+  <img src="/assets/img/backoffice/15-rodape.png" alt="Tela Ativos, com o rodapé no canto inferior mostrando a versão a83186b e os links GitHub, Documentação e Manual" loading="lazy" width="1280" height="800">
+  <figcaption>Rodapé em todas as telas: versão do aplicativo e links.</figcaption>
+</figure>
+<ul>
+  <li><b>versão</b>: o identificador da versão instalada (neste manual, <code>a83186b</code>). Informe-o ao pedir suporte. Fora de uma versão publicada, o rodapé mostra <b>dev</b>.</li>
+  <li><b>GitHub</b>: o código-fonte do projeto.</li>
+  <li><b>Documentação</b>: a página do produto, com a visão geral.</li>
+  <li><b>Manual</b>: este manual.</li>
+</ul>
+<p>Os links abrem em outra aba.</p>
+
+<h2 id="problemas">9. Problemas comuns</h2>
+<table class="t">
+  <thead><tr><th>Mensagem</th><th>O que significa</th><th>O que fazer</th></tr></thead>
+  <tbody>
+    <tr><td>Código inválido ou expirado.</td><td>O código do autenticador está errado ou venceu.</td><td>Digite o código atual. Confira o horário do celular.</td></tr>
+    <tr><td>Muitas tentativas. Aguarde N s.</td><td>5 erros seguidos de código: bloqueio de 30 segundos.</td><td>Aguarde e tente de novo.</td></tr>
+    <tr><td>Esta conta não é administradora de nenhuma instituição.</td><td>O usuário não tem o papel de administrador.</td><td>Peça o papel a um administrador.</td></tr>
+    <tr><td>Não foi possível conectar ao servidor.</td><td>O painel não alcançou o servidor (BFF).</td><td>Verifique a rede e tente de novo; se persistir, avise a equipe técnica.</td></tr>
+    <tr><td>A extensão da carteira Fiducia não foi encontrada neste navegador (ou este endereço não foi liberado na extensão).</td><td>A página não achou a extensão.</td><td>Use o Chrome, instale/ative a extensão, libere o endereço e recarregue.</td></tr>
+    <tr><td>Você recusou o pedido na carteira.</td><td>Você clicou em Recusar (ou fechou) na extensão.</td><td>Repita a operação e aprove, se for o caso.</td></tr>
+    <tr><td>Conecte a carteira a este site antes de enviar.</td><td>A extensão não tem este site conectado.</td><td>Clique em <b>Conectar carteira</b> e permita na aba <b>Sites</b>.</td></tr>
+    <tr><td>A carteira está bloqueada ou desconectada: entre nela e tente de novo.</td><td>A extensão está bloqueada ou sem conta.</td><td>Desbloqueie a carteira (senha do dispositivo) e repita.</td></tr>
+    <tr><td>Não foi possível concluir pela carteira.</td><td>A carteira falhou sem dar o motivo.</td><td>Repita; se persistir, avise a equipe técnica.</td></tr>
+    <tr><td>Desbloqueie a carteira: digite a senha do dispositivo.</td><td>A conta é local, a carteira está bloqueada e o campo da senha está vazio.</td><td>Digite a senha no pedido e aprove de novo.</td></tr>
+    <tr><td>A conta conectada não é a sua conta nesta instituição.</td><td>A conta usada não é a sua conta da instituição.</td><td>Na extensão, volte para a conta gerenciada pela empresa e tente de novo.</td></tr>
+    <tr><td>Há outra transação desta conta em andamento: aguarde alguns segundos. / Há outra operação desta conta em andamento: aguarde alguns segundos.</td><td>A conta já tem uma operação sendo processada.</td><td>Espere alguns segundos e repita.</td></tr>
+    <tr><td>Esta operação não é permitida pela carteira.</td><td>O servidor só assina operações conhecidas (envio de BRLN, emissão de CCB e implantação).</td><td>Use apenas os formulários da tela.</td></tr>
+    <tr><td>Apenas administradores podem emitir CCB.</td><td>Seu usuário não é administrador.</td><td>Peça a um administrador.</td></tr>
+    <tr><td>Registre a carteira (dispositivo) antes de enviar. / ...antes de implantar.</td><td>O servidor ainda não conhece a carteira deste dispositivo (ela é registrada quando você aprova o primeiro pedido).</td><td>Volte à carteira e aprove o pedido de novo: o registro do dispositivo é feito na primeira aprovação. Se a mensagem persistir, procure a equipe técnica.</td></tr>
+    <tr><td>Esta conta já tem uma carteira registrada em outro dispositivo: peça a um administrador para redefinir.</td><td>A conta é vinculada a outro dispositivo.</td><td>Peça a redefinição a um administrador.</td></tr>
+    <tr><td>Aprovação da carteira ausente, vencida ou inválida. / Esta aprovação já foi usada.</td><td>A aprovação da extensão expirou ou já foi consumida.</td><td>Refaça a operação e aprove de novo.</td></tr>
+    <tr><td>O destinatário não está na lista de contas permitidas do BRLN. / A conta de origem não está na lista de contas permitidas do BRLN.</td><td>Só contas permitidas movimentam BRLN.</td><td>Peça para permitir a conta (por exemplo, implantando com a opção de permitir os membros).</td></tr>
+    <tr><td>Saldo livre insuficiente: parte do saldo pode estar retida em uma operação em andamento.</td><td>Não há saldo disponível para o valor.</td><td>Envie um valor menor ou espere a operação em andamento.</td></tr>
+    <tr><td>Já existe uma CCB com este código IPOC.</td><td>O código IPOC já foi usado.</td><td>Use outro código.</td></tr>
+    <tr><td>Esta conta não é a dona do contrato: só ela pode fazer esta operação.</td><td>A operação é restrita ao dono do contrato.</td><td>Use a conta que implantou os contratos.</td></tr>
+    <tr><td>A rede recusou a operação. / A rede recusou a operação: ...</td><td>A rede rejeitou por um motivo que o manual não lista.</td><td>Anote o texto exibido e avise a equipe técnica.</td></tr>
+    <tr><td>Falha ao consultar a rede.</td><td>O servidor não conseguiu falar com a rede.</td><td>Tente de novo em instantes.</td></tr>
+    <tr><td>Os contratos compilados não estão disponíveis neste ambiente.</td><td>O servidor não tem os contratos para implantar.</td><td>Avise a equipe técnica.</td></tr>
+    <tr><td>A assinatura pela carteira não está habilitada neste ambiente.</td><td>Recurso desligado no servidor.</td><td>Avise a equipe técnica.</td></tr>
+    <tr><td>Já há uma implantação em andamento nesta instituição.</td><td>Só uma implantação por vez.</td><td>Aguarde o fim da atual.</td></tr>
+    <tr><td>Interrompida: o servidor foi reiniciado durante a implantação.</td><td>O servidor reiniciou no meio da implantação.</td><td>Implante de novo.</td></tr>
+    <tr><td>Mudança de mais de 10 vezes (aviso sob a caixa de preço).</td><td>Proteção contra erro de digitação em preço.</td><td>A tela agora pede a sua confirmação: veja <a href="#precificacao-confirmar">Mudança de mais de 10 vezes</a>.</td></tr>
+    <tr><td>Já existe outra conta com este nome: o nome precisa identificar uma só conta.</td><td>Nomes de contas são únicos.</td><td>Escolha outro nome.</td></tr>
+  </tbody>
+</table>
+<p>Se você pegar uma mensagem que não está aqui, anote o texto exato e o horário e envie à equipe técnica.</p>
+
+<h2 id="glossario">10. Glossário</h2>
+<dl class="glossary">
+  <dt>Allow-list (lista de contas permitidas)</dt><dd>Lista de contas autorizadas a ter e movimentar BRLN. Quem não está nela não envia nem recebe.</dd>
+  <dt>BEE4</dt><dd>O operador autorizado a conduzir as operações de cestas e escrow; o endereço dele é informado na implantação.</dd>
+  <dt>BFF</dt><dd>O servidor intermediário que atende este painel e a carteira. Valida as regras e assina as operações.</dd>
+  <dt>BRLN</dt><dd>A moeda da instituição na rede, usada nos envios e nas operações com CCBs.</dd>
+  <dt>CCB</dt><dd>Cédula de Crédito Bancário. Aqui, cada CCB é emitida como um token com código IPOC, valor de face e vencimento.</dd>
+  <dt>Cesta</dt><dd>O contrato (CCBCVMBasket) que agrupa CCBs.</dd>
+  <dt>Conta local</dt><dd>Conta criada na extensão da carteira, com a chave guardada no seu dispositivo. Contrasta com a conta gerenciada pela empresa.</dd>
+  <dt>Conta gerenciada pela empresa</dt><dd>A conta da sua instituição para o seu usuário, cuja assinatura é feita pelo servidor depois da sua aprovação.</dd>
+  <dt>Escrow</dt><dd>Contrato que retém valores durante uma operação, até que ela se conclua.</dd>
+  <dt>Explorer</dt><dd>O site que mostra o que acontece na rede (endereços, transações). Exibe os nomes cadastrados em <b>Contas</b>.</dd>
+  <dt>Frase de recuperação</dt><dd>As 12 palavras que recriam as contas locais da carteira. Quem as tiver controla as contas: anote em papel e não compartilhe.</dd>
+  <dt>IPOC</dt><dd>O código que identifica cada CCB emitida. Não pode se repetir.</dd>
+  <dt>Owner (dono)</dt><dd>A conta que pode fazer as operações restritas de um contrato. Quem implanta os contratos passa a ser o dono.</dd>
+  <dt>TOTP</dt><dd>Código de 6 dígitos gerado pelo aplicativo autenticador, que muda a cada poucos segundos. É o segundo fator do login.</dd>
+</dl>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Alex Braz · Cotia, SP · Brasil</span>
+    <span class="links"><a href="https://github.com/alexjavabraz" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexjavabraz/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

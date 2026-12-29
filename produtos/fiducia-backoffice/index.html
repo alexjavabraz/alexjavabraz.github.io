@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiducia Backoffice · Alex Braz</title>
+<meta name="description" content="Fiducia Backoffice: painel de administração de ativos, preços, usuários, contas e carteira para instituições.">
+<meta name="theme-color" content="#07090E">
+<meta property="og:title" content="Fiducia Backoffice · Alex Braz">
+<meta property="og:description" content="Fiducia Backoffice: painel de administração de ativos, preços, usuários, contas e carteira para instituições.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Início"><img src="/assets/favicon.svg" alt="" width="30" height="30"><span>Alex Braz</span><small>Software · Blockchain</small></a>
+    <nav class="tabs" aria-label="Principal">
+      <a href="/">Principal</a>
+      <a href="/produtos/" aria-current="page">Produtos</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumbs"><a href="/produtos/">Produtos</a> / Fiducia Backoffice</p>
+  <span class="eyebrow" style="display:block;margin-top:1rem">Fiducia · Custódia corporativa</span>
+  <h1>Fiducia Backoffice</h1>
+  <p class="lead muted" style="max-width:64ch">O painel em que o administrador de uma instituição cuida dos ativos que aparecem na carteira da empresa, define preços, gerencia pessoas, dá nomes às contas e opera os contratos na rede.</p>
+  <nav class="subnav" aria-label="Fiducia Backoffice">
+    <a href="/produtos/fiducia-backoffice/" aria-current="page">Visão geral</a>
+    <a href="/produtos/fiducia-backoffice/manual.html">Manual do usuário</a>
+  </nav>
+
+  <h2 style="margin-top:0">O que ele faz</h2>
+  <div class="features">
+    <div class="panel"><h3>Ativos</h3><p class="muted" style="margin:0">Cadastra os tokens da instituição (ERC-20, ERC-721 e ERC-1155), com o contrato, as casas decimais, quantas aprovações a empresa exige e se o ativo pode ser enviado.</p></div>
+    <div class="panel"><h3>Precificação</h3><p class="muted" style="margin:0">Define o preço por unidade de cada ativo, com histórico de quem alterou e quando, e trava para reajustes muito grandes.</p></div>
+    <div class="panel"><h3>Usuários</h3><p class="muted" style="margin:0">Mostra as pessoas da instituição, com seus papéis (membro, aprovador, administrador) e a conta de cada uma.</p></div>
+    <div class="panel"><h3>Contas</h3><p class="muted" style="margin:0">Dá nome ao dono de cada endereço. O explorer passa a mostrar o nome, com link, no lugar do endereço em hexadecimal.</p></div>
+    <div class="panel"><h3>Carteira</h3><p class="muted" style="margin:0">Conecta a carteira Fiducia para enviar BRLN, emitir CCBs e implantar a suíte de contratos (BRLN, CCB, cesta e escrow) com a conta do administrador como dona.</p></div>
+    <div class="panel"><h3>Segurança</h3><p class="muted" style="margin:0">Acesso só para administradores, com segundo fator (código de 6 dígitos do autenticador) e travas contra tentativas repetidas.</p></div>
+  </div>
+
+  <h2>Como ele se encaixa</h2>
+  <div class="panel">
+    <p>O backoffice conversa com o servidor da Fiducia (BFF), que guarda os dados e fala com a rede blockchain. A <b>carteira Fiducia</b>, uma extensão do Chrome, assina as transações pedidas no backoffice, e o <b>explorer</b> mostra o resultado na rede, acompanhando sozinho os contratos implantados pelo backoffice.</p>
+    <p style="margin:0">Cada ação que move valor ou muda contratos passa pela aprovação da carteira: o backoffice pede, a carteira mostra o que será feito e só assina depois da sua confirmação.</p>
+  </div>
+
+  <h2>Documentação</h2>
+  <div class="grid">
+    <a class="card" href="/produtos/fiducia-backoffice/manual.html"><h3>Manual do usuário</h3><p>Passo a passo de cada tela, com imagens: acesso, ativos, preços, usuários, contas e a carteira.</p><span class="more">Abrir o manual →</span></a>
+    <a class="card" href="/produtos/"><h3>Outros produtos</h3><p>Fiducia Wallet, Fiducia Explorer, Courthub, Tokeniza e mais.</p><span class="more">Ver produtos →</span></a>
+  </div>
+  <p class="muted" style="margin-top:1.5rem">Ambiente de desenvolvimento: o login usa um segredo de desenvolvimento do servidor e a rede é uma rede de testes. O login corporativo definitivo (provedor de identidade com verificação no servidor) ainda não está disponível.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Alex Braz · Cotia, SP · Brasil</span>
+    <span class="links"><a href="https://github.com/alexjavabraz" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexjavabraz/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
